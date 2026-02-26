@@ -110,18 +110,19 @@ export default function AIChatButton() {
       <div className="flex flex-col items-center gap-2">
         <button 
           className={cn(
-            "h-16 w-16 rounded-full flex items-center justify-center transition-all duration-500",
+            "h-14 w-14 rounded-full flex items-center justify-center transition-all duration-500",
             "bg-[#4AF2FF] text-[#1A1A1A] shadow-[0_0_20px_rgba(74,242,255,0.5)]",
             "hover:scale-110 hover:shadow-[0_0_30px_rgba(74,242,255,0.7)]",
             "active:scale-95 outline-none ring-offset-4 focus:ring-4 focus:ring-[#4AF2FF]/50",
+            !isOpen && "animate-heartbeat-glow",
             isOpen ? "rotate-90" : "rotate-0"
           )} 
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? (
-            <X className="w-8 h-8" />
+            <X className="w-7 h-7" />
           ) : (
-            <Stethoscope className="w-8 h-8" strokeWidth={2} />
+            <Stethoscope className="w-7 h-7" strokeWidth={2.5} />
           )}
         </button>
         {!isOpen && (
