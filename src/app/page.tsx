@@ -3,6 +3,7 @@ import React from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Sun, CloudRain, Snowflake, ArrowRight, ShieldCheck, Info, HeartPulse } from "lucide-react";
 import Link from "next/link";
+import AIChatButton from "@/components/ai/AIChatButton";
 
 const SEASONS = [
   {
@@ -55,7 +56,7 @@ export default function HomePage() {
             <Card className={cn(
               "group h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-xl cursor-pointer border-2",
               season.colorClass,
-              `animate-fade-in delay-[${idx * 100}ms]`
+              `animate-fade-in`
             )}>
               <CardContent className="p-8 flex flex-col items-center text-center">
                 <div className="mb-6 p-4 rounded-2xl bg-white shadow-sm transition-transform group-hover:scale-110">
@@ -105,6 +106,8 @@ export default function HomePage() {
           />
         </div>
       </section>
+
+      <AIChatButton />
     </div>
   );
 }

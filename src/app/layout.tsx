@@ -2,7 +2,6 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import {Toaster} from "@/components/ui/toaster";
-import AIChatButton from "@/components/ai/AIChatButton";
 
 export const metadata: Metadata = {
   title: 'Clima Care | Seasonal Health Awareness',
@@ -40,7 +39,6 @@ export default function RootLayout({
           </div>
         </footer>
         <Toaster />
-        <AIChatButton />
       </body>
     </html>
   );
