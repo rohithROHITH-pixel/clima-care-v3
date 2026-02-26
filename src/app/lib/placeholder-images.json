@@ -1,0 +1,29 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "summer-health",
+      "description": "Person drinking water in the sun",
+      "imageUrl": "https://picsum.photos/seed/summer1/800/400",
+      "imageHint": "summer hydration"
+    },
+    {
+      "id": "rainy-health",
+      "description": "Person with an umbrella in clean environment",
+      "imageUrl": "https://picsum.photos/seed/rainy1/800/400",
+      "imageHint": "rainy season"
+    },
+    {
+      "id": "winter-health",
+      "description": "Person in warm clothes having tea",
+      "imageUrl": "https://picsum.photos/seed/winter1/800/400",
+      "imageHint": "winter wellness"
+    },
+    {
+      "id": "hospital-map",
+      "description": "Clean hospital exterior",
+      "imageUrl": "https://picsum.photos/seed/hospital/600/300",
+      "imageHint": "hospital building"
+    }
+  ]
+}
