@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
-import { MessageSquare, X, Send, Loader2, Sparkles } from "lucide-react";
+import { Stethoscope, X, Send, Loader2, Sparkles, MessageSquare } from "lucide-react";
 import { askClimateHealthAi } from "@/ai/flows/ask-climate-health-ai";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -39,78 +39,91 @@ export default function AIChatButton() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-10 right-10 z-50 flex flex-col items-end">
       {isOpen && (
-        <div className="mb-4 w-[90vw] sm:w-[380px] h-[500px] bg-card border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
-          <div className="p-4 bg-primary text-primary-foreground flex items-center justify-between">
+        <div className="mb-6 w-[90vw] sm:w-[400px] h-[550px] bg-card border rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
+          <div className="p-5 bg-primary text-primary-foreground flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5" />
-              <span className="font-medium">Dr. Clima</span>
+              <Sparkles className="w-5 h-5 text-accent" />
+              <span className="font-bold text-lg">Dr. Clima</span>
             </div>
-            <Button variant="ghost" size="icon" className="hover:bg-white/20 text-white" onClick={() => setIsOpen(false)}>
+            <Button variant="ghost" size="icon" className="hover:bg-white/20 text-white rounded-full" onClick={() => setIsOpen(false)}>
               <X className="w-5 h-5" />
             </Button>
           </div>
           
-          <ScrollArea className="flex-1 p-4">
+          <ScrollArea className="flex-1 p-6">
             <div className="space-y-4">
               {messages.length === 0 && (
-                <div className="text-center py-10 px-4">
-                  <div className="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <MessageSquare className="w-6 h-6 text-primary" />
+                <div className="text-center py-12 px-4">
+                  <div className="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <Stethoscope className="w-8 h-8 text-primary" />
                   </div>
-                  <h3 className="font-medium mb-2">How can I help you today?</h3>
-                  <p className="text-sm text-muted-foreground">Ask me about seasonal allergies, heat prevention, or winter wellness.</p>
+                  <h3 className="text-xl font-bold mb-2">Hello, I'm Dr. Clima</h3>
+                  <p className="text-sm text-muted-foreground">How can I assist you with your seasonal health concerns today?</p>
                 </div>
               )}
               {messages.map((m, i) => (
                 <div key={i} className={cn("flex flex-col", m.role === 'user' ? "items-end" : "items-start")}>
                   <div className={cn(
-                    "max-w-[85%] px-4 py-2 rounded-2xl text-sm",
-                    m.role === 'user' ? "bg-primary text-primary-foreground rounded-tr-none" : "bg-muted rounded-tl-none"
+                    "max-w-[85%] px-5 py-3 rounded-2xl text-sm leading-relaxed",
+                    m.role === 'user' ? "bg-primary text-primary-foreground rounded-tr-none shadow-md" : "bg-muted rounded-tl-none shadow-sm"
                   )}>
                     {m.content}
                   </div>
                 </div>
               ))}
               {isLoading && (
-                <div className="flex items-center gap-2 text-muted-foreground text-xs italic">
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                  Dr. Clima is thinking...
+                <div className="flex items-center gap-2 text-muted-foreground text-xs italic ml-2">
+                  <div className="flex gap-1">
+                    <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+                    <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+                    <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce"></span>
+                  </div>
+                  Dr. Clima is typing...
                 </div>
               )}
               <div ref={scrollRef} />
             </div>
           </ScrollArea>
 
-          <div className="p-4 border-t bg-background">
-            <div className="flex gap-2">
+          <div className="p-5 border-t bg-background/50 backdrop-blur-sm">
+            <div className="flex gap-2 bg-muted p-1.5 rounded-full border focus-within:ring-2 focus-within:ring-primary transition-all">
               <input
-                className="flex-1 bg-muted border-none rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-primary outline-none"
-                placeholder="Type your question..."
+                className="flex-1 bg-transparent border-none px-4 py-2 text-sm outline-none placeholder:text-muted-foreground"
+                placeholder="Ask Dr. Clima something..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSend()}
               />
-              <Button size="icon" className="rounded-full shrink-0" onClick={handleSend} disabled={isLoading}>
+              <Button size="icon" className="rounded-full shrink-0 shadow-lg" onClick={handleSend} disabled={isLoading || !query.trim()}>
                 <Send className="w-4 h-4" />
               </Button>
             </div>
-            <p className="text-[10px] text-center mt-2 text-muted-foreground">No medical diagnosis. Consult a doctor for health concerns.</p>
+            <p className="text-[9px] text-center mt-3 text-muted-foreground font-medium uppercase tracking-wider">
+              Educational information • Not a medical diagnosis
+            </p>
           </div>
         </div>
       )}
-      <Button 
-        size="lg" 
+      
+      {/* Updated circular button based on user image */}
+      <button 
         className={cn(
-          "rounded-full shadow-lg gap-2 h-14 w-14 sm:w-auto",
-          isOpen ? "bg-accent text-accent-foreground" : "bg-primary text-white"
+          "h-24 w-24 rounded-full flex items-center justify-center transition-all duration-500",
+          "bg-[#4AF2FF] text-[#1A1A1A] shadow-[0_0_35px_rgba(74,242,255,0.6)]",
+          "hover:scale-110 hover:shadow-[0_0_50px_rgba(74,242,255,0.8)]",
+          "active:scale-95 outline-none ring-offset-4 focus:ring-4 focus:ring-[#4AF2FF]/50",
+          isOpen ? "rotate-90" : "rotate-0"
         )} 
         onClick={() => setIsOpen(!isOpen)}
       >
-        {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6" />}
-        <span className="hidden sm:inline">Ask Dr. Clima</span>
-      </Button>
+        {isOpen ? (
+          <X className="w-12 h-12" />
+        ) : (
+          <Stethoscope className="w-12 h-12" strokeWidth={1.5} />
+        )}
+      </button>
     </div>
   );
 }
