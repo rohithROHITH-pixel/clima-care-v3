@@ -1,12 +1,12 @@
-
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
-import { Info, AlertTriangle, ShieldCheck, Activity, GraduationCap, MapPin, CheckCircle2 } from "lucide-react";
+import { Info, AlertTriangle, ShieldCheck, Activity, GraduationCap, MapPin, CheckCircle2, Stethoscope } from "lucide-react";
 import RiskChecker from "@/components/seasons/RiskChecker";
 import ProgressIndicator from "@/components/seasons/ProgressIndicator";
 import HealthFacilityLocator from "@/components/maps/HealthFacilityLocator";
+import SymptomAnalyzer from "@/components/seasons/SymptomAnalyzer";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const SEASON_DATA: Record<string, any> = {
@@ -110,6 +110,11 @@ export default async function SeasonPage({ params }: { params: Promise<{ slug: s
       </section>
 
       <div className="container mx-auto px-4 -mt-16 pb-20 relative z-20 space-y-12 max-w-7xl">
+        {/* Symptom Analyzer - NEW FEATURE */}
+        <section className="animate-fade-in">
+          <SymptomAnalyzer season={season.name} />
+        </section>
+
         {/* Top Section: Overview & Insights */}
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
