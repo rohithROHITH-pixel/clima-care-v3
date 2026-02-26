@@ -31,6 +31,13 @@ export default function SymptomAnalyzer({ season }: SymptomAnalyzerProps) {
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleAnalyze();
+    }
+  };
+
   const reset = () => {
     setSymptoms("");
     setResult(null);
@@ -117,6 +124,7 @@ export default function SymptomAnalyzer({ season }: SymptomAnalyzerProps) {
               className="min-h-[120px] resize-none focus-visible:ring-primary"
               value={symptoms}
               onChange={(e) => setSymptoms(e.target.value)}
+              onKeyDown={handleKeyDown}
             />
           </div>
           <div className="flex items-center gap-4 p-3 bg-accent/10 rounded-lg border border-accent/20">

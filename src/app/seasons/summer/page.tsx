@@ -41,6 +41,13 @@ export default function SummerPage() {
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleAnalyze();
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-orange-50/20 p-4">
@@ -263,6 +270,7 @@ export default function SummerPage() {
               placeholder="Example: dizziness, headache, nausea…"
               value={symptoms}
               onChange={(e) => setSymptoms(e.target.value)}
+              onKeyDown={handleKeyDown}
             />
           </CardContent>
           <CardFooter className="bg-slate-50/50 p-6 flex flex-col gap-4">
