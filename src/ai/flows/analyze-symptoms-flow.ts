@@ -3,12 +3,17 @@
  * @fileOverview An AI flow for providing educational information about symptoms related to seasonal changes.
  *
  * - analyzeSymptoms - A function that analyzes user symptoms in the context of a season.
- * - AnalyzeSymptomsInput - The input type for the analyzeSymptoms function.
- * - AnalyzeSymptomsOutput - The return type for the analyzeSymptoms function.
+ * - analyzeSummerSymptoms - A specialized version for the summer season including exposure windows.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+
+const HeatExposureWindowSchema = z.object({
+  timeSlot: z.string().describe('The time period (e.g., Early Morning, Midday).'),
+  status: z.enum(['Safe', 'Caution', 'Avoid']).describe('The safety status for this time slot.'),
+  explanation: z.string().describe('A 1-2 line explanation for this specific time slot based on symptoms.'),
+});
 
 const AnalyzeSymptomsInputSchema = z.object({
   symptoms: z.string().describe('The symptoms described by the user.'),
@@ -22,6 +27,10 @@ const AnalyzeSymptomsOutputSchema = z.object({
   recommendedActions: z.array(z.string()).describe('General wellness actions or home-care tips.'),
   urgency: z.enum(['low', 'medium', 'high']).describe('General urgency level based on described symptoms.'),
   disclaimer: z.string().describe('A mandatory medical disclaimer.'),
+  // Summer specific fields
+  heatExposureWindows: z.array(HeatExposureWindowSchema).optional().describe('Time-based heat safety guidance (Summer only).'),
+  confidence: z.number().min(0).max(100).optional().describe('AI confidence percentage in the analysis.'),
+  safetyDisclaimer: z.string().optional().describe('Specific safety disclaimer for heat-related analysis.'),
 });
 export type AnalyzeSymptomsOutput = z.infer<typeof AnalyzeSymptomsOutputSchema>;
 
@@ -31,23 +40,41 @@ export async function analyzeSymptoms(
   return analyzeSymptomsFlow(input);
 }
 
+/**
+ * Specialized wrapper for Summer page logic.
+ */
+export async function analyzeSummerSymptoms(symptoms: string): Promise<AnalyzeSymptomsOutput> {
+  return analyzeSymptomsFlow({ symptoms, season: 'Summer' });
+}
+
 const prompt = ai.definePrompt({
   name: 'analyzeSymptomsPrompt',
   input: {schema: AnalyzeSymptomsInputSchema},
   output: {schema: AnalyzeSymptomsOutputSchema},
-  prompt: `You are a seasonal health information assistant. A user is describing symptoms they are experiencing during the {{{season}}} season.
+  prompt: `You are a seasonal health information assistant. A user is describing symptoms during the {{{season}}} season.
 
-Your task is to provide educational, non-diagnostic information. You must:
-1. Explain how these symptoms might relate to the environmental factors of the {{{season}}}.
-2. List potential common seasonal issues that match these symptoms (e.g., heat exhaustion in summer, allergies in spring, flu in winter).
-3. Suggest general, safe wellness actions (hydration, rest, environment control).
-4. Determine a general urgency level based on the description.
-5. ALWAYS include a disclaimer that this is not medical advice and a professional should be consulted.
+Your task is to provide educational, non-diagnostic information.
+
+{{#if (eq season "Summer")}}
+For Summer:
+1. Infer the user's heat vulnerability level from their symptoms.
+2. Generate a "Heat Exposure Window" for today with slots: Early Morning, Late Morning, Midday, Evening, Night.
+3. For each slot, assign a status (Safe, Caution, Avoid) and provide a 1-2 line explanation.
+4. If symptoms include dizziness, nausea, or high thirst, be extra cautious with Midday and Late Morning slots.
+5. Provide a confidence score (0-100) and a specific safety disclaimer.
+{{/if}}
+
+Standard Analysis:
+1. Explain how symptoms might relate to environmental factors of {{{season}}}.
+2. List potential common seasonal issues.
+3. Suggest general wellness actions.
+4. Determine urgency (low, medium, high).
+5. ALWAYS include the standard disclaimer.
 
 Symptoms: {{{symptoms}}}
 Season: {{{season}}}
 
-Crucially, do NOT diagnose the user. Use phrases like "These symptoms are often associated with..." or "In the context of {{{season}}}, it might be helpful to consider...".`,
+Crucially, do NOT diagnose. Use non-diagnostic language. Do NOT show temperatures.`,
 });
 
 const analyzeSymptomsFlow = ai.defineFlow(
