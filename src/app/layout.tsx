@@ -26,16 +26,16 @@ export default function RootLayout({
           <div className="container mx-auto px-4 h-20 flex items-center justify-between">
             <a href="/" className="flex items-center gap-3 group transition-all duration-300">
               <div className="relative">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white shadow-md shadow-primary/20 transition-transform group-hover:scale-110 group-active:scale-95">
-                  <ThermometerSun className="w-7 h-7" />
+                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-primary via-primary to-accent flex items-center justify-center text-white shadow-lg shadow-primary/20 transition-transform group-hover:scale-110 group-active:scale-95">
+                  <ThermometerSun className="w-7 h-7 drop-shadow-sm" />
                 </div>
-                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-sm border border-accent/20">
-                  <HeartPulse className="w-3 h-3 text-primary animate-pulse" />
+                <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-md border border-accent/20">
+                  <HeartPulse className="w-3.5 h-3.5 text-primary animate-pulse" />
                 </div>
               </div>
               <div className="flex flex-col">
                 <span className="text-xl md:text-2xl font-headline font-bold text-primary tracking-tight leading-none">Clima Care</span>
-                <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-[0.2em] mt-0.5">Seasonal Health</span>
+                <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-[0.2em] mt-1">Seasonal Health</span>
               </div>
             </a>
           </div>
@@ -46,7 +46,9 @@ export default function RootLayout({
         <footer className="border-t bg-muted/50 py-10">
           <div className="container mx-auto px-4 text-center">
             <div className="flex items-center justify-center gap-2 mb-4 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-               <ThermometerSun className="w-5 h-5 text-primary" />
+               <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white">
+                 <ThermometerSun className="w-3.5 h-3.5" />
+               </div>
                <span className="font-bold tracking-tighter">CLIMA CARE</span>
             </div>
             <p className="text-muted-foreground text-sm max-w-md mx-auto">
