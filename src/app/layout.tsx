@@ -42,9 +42,9 @@ export default function RootLayout({
             </Link>
 
             <div className="flex items-center gap-4">
-              <Button asChild variant="outline" className="rounded-full border-primary/20 hover:border-primary/50 gap-2 font-bold transition-all hover:bg-primary/5">
+              <Button asChild className="rounded-full bg-gradient-to-r from-primary to-primary/80 hover:to-accent hover:text-primary-foreground text-white shadow-md shadow-primary/20 gap-2 font-bold transition-all hover:scale-105 active:scale-95 px-6 py-6 h-auto">
                 <Link href="/quiz">
-                  <BrainCircuit className="w-4 h-4 text-primary" />
+                  <BrainCircuit className="w-5 h-5" />
                   Health Quiz
                 </Link>
               </Button>
