@@ -2,9 +2,8 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
-import { Info, AlertTriangle, ShieldCheck, Activity, GraduationCap, MapPin, CheckCircle2, Stethoscope } from "lucide-react";
+import { Info, AlertTriangle, Activity, GraduationCap, ShieldCheck } from "lucide-react";
 import RiskChecker from "@/components/seasons/RiskChecker";
-import ProgressIndicator from "@/components/seasons/ProgressIndicator";
 import HealthFacilityLocator from "@/components/maps/HealthFacilityLocator";
 import SymptomAnalyzer from "@/components/seasons/SymptomAnalyzer";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -110,12 +109,12 @@ export default async function SeasonPage({ params }: { params: Promise<{ slug: s
       </section>
 
       <div className="container mx-auto px-4 -mt-16 pb-20 relative z-20 space-y-12 max-w-7xl">
-        {/* Symptom Analyzer - NEW FEATURE */}
+        {/* Symptom Analyzer Section */}
         <section className="animate-fade-in">
           <SymptomAnalyzer season={season.name} />
         </section>
 
-        {/* Top Section: Overview & Insights */}
+        {/* Content Section: Overview & Insights */}
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
             <Card className="shadow-lg border-2 animate-fade-in">
@@ -169,8 +168,6 @@ export default async function SeasonPage({ params }: { params: Promise<{ slug: s
           </div>
 
           <div className="space-y-8">
-            <ProgressIndicator steps={season.prevention} />
-            
             <Alert variant="destructive" className="border-2 shadow-lg animate-fade-in delay-200">
               <AlertTriangle className="h-5 w-5" />
               <AlertTitle className="font-bold">Emergency Alert</AlertTitle>
@@ -183,6 +180,25 @@ export default async function SeasonPage({ params }: { params: Promise<{ slug: s
                 </ul>
               </AlertDescription>
             </Alert>
+
+            <Card className="shadow-lg border-2">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <Info className="w-5 h-5 text-primary" />
+                  Quick Tips
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {season.prevention.map((tip: string, i: number) => (
+                    <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-1.5" />
+                      {tip}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
           </div>
         </div>
 
@@ -194,12 +210,12 @@ export default async function SeasonPage({ params }: { params: Promise<{ slug: s
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Info className="w-5 h-5 text-primary" />
-                    How risk levels are determined?
+                    Understanding Your Risk
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Our Risk Checker tool evaluates your vulnerability based on three key pillars: 
+                    Our Risk Checker evaluates your vulnerability based on three key pillars: 
                   </p>
                   <div className="space-y-3">
                     <div className="p-3 bg-muted/50 rounded-lg text-sm">
@@ -208,7 +224,7 @@ export default async function SeasonPage({ params }: { params: Promise<{ slug: s
                     </div>
                     <div className="p-3 bg-muted/50 rounded-lg text-sm">
                       <strong className="block text-primary">2. Preventive Habits</strong>
-                      Your current use of health-maintaining behaviors (hydration, clothing, etc.).
+                      Your current use of health-maintaining behaviors.
                     </div>
                     <div className="p-3 bg-muted/50 rounded-lg text-sm">
                       <strong className="block text-primary">3. Body Feedback</strong>
