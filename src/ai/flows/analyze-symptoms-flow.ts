@@ -18,6 +18,7 @@ const HeatExposureWindowSchema = z.object({
 const AnalyzeSymptomsInputSchema = z.object({
   symptoms: z.string().describe('The symptoms described by the user.'),
   season: z.string().describe('The current season (e.g., Summer, Rainy, Winter).'),
+  isSummer: z.boolean().optional().describe('Flag to indicate if the season is summer for template logic.'),
 });
 export type AnalyzeSymptomsInput = z.infer<typeof AnalyzeSymptomsInputSchema>;
 
@@ -55,7 +56,7 @@ const prompt = ai.definePrompt({
 
 Your task is to provide educational, non-diagnostic information.
 
-{{#if (eq season "Summer")}}
+{{#if isSummer}}
 For Summer:
 1. Infer the user's heat vulnerability level from their symptoms.
 2. Generate a "Heat Exposure Window" for today with slots: Early Morning, Late Morning, Midday, Evening, Night.
@@ -84,7 +85,10 @@ const analyzeSymptomsFlow = ai.defineFlow(
     outputSchema: AnalyzeSymptomsOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await prompt({
+      ...input,
+      isSummer: input.season === 'Summer'
+    });
     return output!;
   }
 );
