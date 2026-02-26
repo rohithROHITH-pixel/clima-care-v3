@@ -4,6 +4,7 @@
  *
  * - analyzeSymptoms - A function that analyzes user symptoms in the context of a season.
  * - analyzeSummerSymptoms - A specialized version for the summer season including exposure windows.
+ * - analyzeWinterSymptoms - A specialized version for the winter season including symptom progression.
  */
 
 import {ai} from '@/ai/genkit';
@@ -15,10 +16,17 @@ const HeatExposureWindowSchema = z.object({
   explanation: z.string().describe('A 1-2 line explanation for this specific time slot based on symptoms.'),
 });
 
+const SymptomProgressionStepSchema = z.object({
+  stage: z.string().describe('The stage of progression (e.g., Current, If Unmanaged, Warning Signs).'),
+  description: z.string().describe('A brief description of what to expect.'),
+  warningLevel: z.enum(['low', 'medium', 'high']).describe('The intensity/caution level.'),
+});
+
 const AnalyzeSymptomsInputSchema = z.object({
   symptoms: z.string().describe('The symptoms described by the user.'),
   season: z.string().describe('The current season (e.g., Summer, Rainy, Winter).'),
   isSummer: z.boolean().optional().describe('Flag to indicate if the season is summer for template logic.'),
+  isWinter: z.boolean().optional().describe('Flag to indicate if the season is winter for template logic.'),
 });
 export type AnalyzeSymptomsInput = z.infer<typeof AnalyzeSymptomsInputSchema>;
 
@@ -30,8 +38,10 @@ const AnalyzeSymptomsOutputSchema = z.object({
   disclaimer: z.string().describe('A mandatory medical disclaimer.'),
   // Summer specific fields
   heatExposureWindows: z.array(HeatExposureWindowSchema).optional().describe('Time-based heat safety guidance (Summer only).'),
+  // Winter specific fields
+  symptomProgression: z.array(SymptomProgressionStepSchema).optional().describe('Winter symptom progression steps (Winter only).'),
   confidence: z.number().min(0).max(100).optional().describe('AI confidence percentage in the analysis.'),
-  safetyDisclaimer: z.string().optional().describe('Specific safety disclaimer for heat-related analysis.'),
+  safetyDisclaimer: z.string().optional().describe('Specific safety disclaimer for the seasonal analysis.'),
 });
 export type AnalyzeSymptomsOutput = z.infer<typeof AnalyzeSymptomsOutputSchema>;
 
@@ -46,6 +56,13 @@ export async function analyzeSymptoms(
  */
 export async function analyzeSummerSymptoms(symptoms: string): Promise<AnalyzeSymptomsOutput> {
   return analyzeSymptomsFlow({ symptoms, season: 'Summer' });
+}
+
+/**
+ * Specialized wrapper for Winter page logic.
+ */
+export async function analyzeWinterSymptoms(symptoms: string): Promise<AnalyzeSymptomsOutput> {
+  return analyzeSymptomsFlow({ symptoms, season: 'Winter' });
 }
 
 const prompt = ai.definePrompt({
@@ -65,12 +82,22 @@ For Summer:
 5. Provide a confidence score (0-100) and a specific safety disclaimer.
 {{/if}}
 
+{{#if isWinter}}
+For Winter:
+1. Infer how winter conditions (cold, dry air, low immunity) might evolve the user's reported symptoms.
+2. Generate a 3-step "Symptom Progression Awareness" timeline:
+   - "Current Stage": Briefly describe their present state based on input.
+   - "If Unmanaged": Explain how cold exposure may worsen things in the next few days.
+   - "When to Seek Care": Detail specific escalation signs requiring medical help.
+3. Provide a confidence score (0-100) and a winter-specific safety disclaimer.
+{{/if}}
+
 Standard Analysis:
 1. Explain how symptoms might relate to environmental factors of {{{season}}}.
 2. List potential common seasonal issues.
 3. Suggest general wellness actions.
 4. Determine urgency (low, medium, high).
-5. ALWAYS include the standard disclaimer.
+5. ALWAYS include the standard disclaimer: "This information is for educational purposes and is not a medical diagnosis."
 
 Symptoms: {{{symptoms}}}
 Season: {{{season}}}
@@ -87,7 +114,8 @@ const analyzeSymptomsFlow = ai.defineFlow(
   async input => {
     const {output} = await prompt({
       ...input,
-      isSummer: input.season === 'Summer'
+      isSummer: input.season === 'Summer',
+      isWinter: input.season === 'Winter'
     });
     return output!;
   }
