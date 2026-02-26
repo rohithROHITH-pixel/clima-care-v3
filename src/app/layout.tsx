@@ -2,7 +2,9 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import {Toaster} from "@/components/ui/toaster";
-import { ThermometerSun, HeartPulse } from "lucide-react";
+import { ThermometerSun, HeartPulse, BrainCircuit } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: 'Clima Care | Seasonal Health Awareness',
@@ -24,7 +26,7 @@ export default function RootLayout({
       <body className="font-body antialiased selection:bg-accent/30 min-h-screen flex flex-col">
         <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-md">
           <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-            <a href="/" className="flex items-center gap-3 group transition-all duration-300">
+            <Link href="/" className="flex items-center gap-3 group transition-all duration-300">
               <div className="relative">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-primary via-primary to-accent flex items-center justify-center text-white shadow-lg shadow-primary/20 transition-transform group-hover:scale-110 group-active:scale-95">
                   <ThermometerSun className="w-7 h-7 drop-shadow-sm" />
@@ -37,7 +39,16 @@ export default function RootLayout({
                 <span className="text-xl md:text-2xl font-headline font-bold text-primary tracking-tight leading-none">Clima Care</span>
                 <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-[0.2em] mt-1">Seasonal Health</span>
               </div>
-            </a>
+            </Link>
+
+            <div className="flex items-center gap-4">
+              <Button asChild variant="outline" className="rounded-full border-primary/20 hover:border-primary/50 gap-2 font-bold transition-all hover:bg-primary/5">
+                <Link href="/quiz">
+                  <BrainCircuit className="w-4 h-4 text-primary" />
+                  Health Quiz
+                </Link>
+              </Button>
+            </div>
           </div>
         </header>
         <main className="flex-1">
