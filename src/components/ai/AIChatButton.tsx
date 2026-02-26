@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
-import { Stethoscope, X, Send, Loader2, Sparkles, MessageSquare } from "lucide-react";
+import { Stethoscope, X, Send, Sparkles } from "lucide-react";
 import { askClimateHealthAi } from "@/ai/flows/ask-climate-health-ai";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -39,9 +39,9 @@ export default function AIChatButton() {
   };
 
   return (
-    <div className="fixed bottom-10 right-10 z-50 flex flex-col items-end">
+    <div className="fixed bottom-8 right-8 z-50 flex flex-col items-end gap-3">
       {isOpen && (
-        <div className="mb-6 w-[90vw] sm:w-[400px] h-[550px] bg-card border rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
+        <div className="mb-4 w-[90vw] sm:w-[400px] h-[550px] bg-card border rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
           <div className="p-5 bg-primary text-primary-foreground flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-accent" />
@@ -107,23 +107,29 @@ export default function AIChatButton() {
         </div>
       )}
       
-      {/* Updated circular button based on user image */}
-      <button 
-        className={cn(
-          "h-24 w-24 rounded-full flex items-center justify-center transition-all duration-500",
-          "bg-[#4AF2FF] text-[#1A1A1A] shadow-[0_0_35px_rgba(74,242,255,0.6)]",
-          "hover:scale-110 hover:shadow-[0_0_50px_rgba(74,242,255,0.8)]",
-          "active:scale-95 outline-none ring-offset-4 focus:ring-4 focus:ring-[#4AF2FF]/50",
-          isOpen ? "rotate-90" : "rotate-0"
-        )} 
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {isOpen ? (
-          <X className="w-12 h-12" />
-        ) : (
-          <Stethoscope className="w-12 h-12" strokeWidth={1.5} />
+      <div className="flex flex-col items-center gap-2">
+        <button 
+          className={cn(
+            "h-16 w-16 rounded-full flex items-center justify-center transition-all duration-500",
+            "bg-[#4AF2FF] text-[#1A1A1A] shadow-[0_0_20px_rgba(74,242,255,0.5)]",
+            "hover:scale-110 hover:shadow-[0_0_30px_rgba(74,242,255,0.7)]",
+            "active:scale-95 outline-none ring-offset-4 focus:ring-4 focus:ring-[#4AF2FF]/50",
+            isOpen ? "rotate-90" : "rotate-0"
+          )} 
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? (
+            <X className="w-8 h-8" />
+          ) : (
+            <Stethoscope className="w-8 h-8" strokeWidth={2} />
+          )}
+        </button>
+        {!isOpen && (
+          <span className="text-[10px] font-black text-primary uppercase tracking-[0.15em] drop-shadow-sm">
+            Dr. Clima
+          </span>
         )}
-      </button>
+      </div>
     </div>
   );
 }
