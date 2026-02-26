@@ -2,6 +2,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import {Toaster} from "@/components/ui/toaster";
+import { ThermometerSun, HeartPulse } from "lucide-react";
 
 export const metadata: Metadata = {
   title: 'Clima Care | Seasonal Health Awareness',
@@ -22,20 +23,41 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased selection:bg-accent/30 min-h-screen flex flex-col">
         <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-md">
-          <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="/" className="flex items-center gap-2 transition-transform hover:scale-105 active:scale-95">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold">C</div>
-              <span className="text-xl font-headline font-semibold text-primary">Clima Care</span>
+          <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="/" className="flex items-center gap-3 group transition-all duration-300">
+              <div className="relative">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white shadow-md shadow-primary/20 transition-transform group-hover:scale-110 group-active:scale-95">
+                  <ThermometerSun className="w-7 h-7" />
+                </div>
+                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-sm border border-accent/20">
+                  <HeartPulse className="w-3 h-3 text-primary animate-pulse" />
+                </div>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xl md:text-2xl font-headline font-bold text-primary tracking-tight leading-none">Clima Care</span>
+                <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-[0.2em] mt-0.5">Seasonal Health</span>
+              </div>
             </a>
           </div>
         </header>
         <main className="flex-1">
           {children}
         </main>
-        <footer className="border-t bg-muted/50 py-8">
-          <div className="container mx-auto px-4 text-center text-muted-foreground text-sm">
-            <p>© {new Date().getFullYear()} Clima Care. Stay informed, stay healthy.</p>
-            <p className="mt-2 italic text-xs">Informative content only. Always consult a medical professional for diagnosis.</p>
+        <footer className="border-t bg-muted/50 py-10">
+          <div className="container mx-auto px-4 text-center">
+            <div className="flex items-center justify-center gap-2 mb-4 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+               <ThermometerSun className="w-5 h-5 text-primary" />
+               <span className="font-bold tracking-tighter">CLIMA CARE</span>
+            </div>
+            <p className="text-muted-foreground text-sm max-w-md mx-auto">
+              Empowering individuals with environmental insights for proactive health management.
+            </p>
+            <div className="mt-6 flex flex-col gap-2">
+              <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Clima Care. Stay informed, stay healthy.</p>
+              <p className="italic text-[10px] text-muted-foreground/80 max-w-lg mx-auto">
+                Disclaimer: Informative content only. This application does not provide medical diagnoses. Always consult a qualified medical professional for health concerns.
+              </p>
+            </div>
           </div>
         </footer>
         <Toaster />
